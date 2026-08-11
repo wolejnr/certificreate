@@ -5,6 +5,7 @@ import { DEFAULT_CERTIFICATE, withFallbacks } from "@/lib/certificate";
 import type { CertificateData } from "@/types/certificate";
 import { CertificateForm } from "./CertificateForm";
 import { CertificateTemplate } from "./CertificateTemplate";
+import { DownloadPngButton } from "./DownloadPngButton";
 
 export function CertificateEditor() {
   const [data, setData] = useState<CertificateData>(DEFAULT_CERTIFICATE);
@@ -26,6 +27,11 @@ export function CertificateEditor() {
 
         <div className="mx-auto w-full max-w-[900px]">
           <CertificateTemplate data={withFallbacks(data)} />
+        </div>
+
+        {/* Feature 4's Download PDF button becomes a sibling here. */}
+        <div className="mx-auto mt-[22px] flex w-full max-w-[900px] justify-center gap-2.5">
+          <DownloadPngButton data={data} />
         </div>
       </section>
     </main>
