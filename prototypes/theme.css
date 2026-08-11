@@ -1,0 +1,53 @@
+/* Certificreate theme - the durable output of /prototype.
+   Two groups: --app-* for the dark tool chrome, --cert-* for the light printed
+   artifact. They stay separate because the certificate must render identically
+   on paper and in a PNG, so it can never inherit the app's dark surfaces.
+   Port this into app/globals.css @theme at feature 1. */
+
+:root {
+  /* app surfaces */
+  --app-bg: #0a0d10;
+  --app-surface: #12171d;
+  --app-surface-2: #182029;
+  --app-border: #222c36;
+  --app-border-strong: #33414f;
+
+  /* app text */
+  --app-text: #e9eef4;
+  --app-muted: #8b9aa9;
+  --app-faint: #5a6875;
+
+  /* app accent, pulled from the certificate's logo ring so tool and artifact
+     read as one product */
+  --app-accent: #4da3d4;
+  --app-accent-hover: #6bb6e0;
+  --app-accent-ink: #06121a;
+  --app-focus: #4da3d4;
+
+  /* certificate ink */
+  --cert-paper: #ffffff;
+  --cert-ink: #14181c;
+  --cert-ink-soft: #1c2b3a;
+  --cert-muted: #6d7f8d;
+  --cert-rule: #9aa8b4;
+
+  /* certificate frame */
+  --cert-border: #2c4a5c;
+  --cert-border-inner: #7f98a9;
+  --cert-mark: #3d7fa6;
+
+  /* type */
+  --app-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cert-font-display: "Lora", "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
+  --cert-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* A4 landscape, 297x210. The reference exports at 1.42, close enough that A4
+     is the safe target for the PDF route. */
+  --cert-aspect: 1.4143;
+
+  /* scale */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
