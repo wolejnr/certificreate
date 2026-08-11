@@ -147,13 +147,18 @@ of the switch; the skills and `ai-interaction.md` only point back here.
 - Run them via the project's test command (see Commands in `AGENTS.md`), not a
   hardcoded tool name.
 
-**Current status: the gate is off.** `AGENTS.md` declares no `test` command, so
-steps verify logic with the build, the running app, and screenshots. Run `/tests`
-to turn it on.
+**Current status: the gate is on.** `AGENTS.md` declares `npm test`, so a step
+that adds in-scope logic ships a passing test in the same reviewable diff. UI and
+integration steps stay exempt and ride on screenshot plus build evidence.
 
 Stack binding for this project: Vitest, `vi.mock()` for external dependencies,
 and `vi.useFakeTimers()` for time-dependent logic. Test files sit next to the
-source file they cover (`lib/slug.ts` -> `lib/slug.test.ts`).
+source file they cover (`lib/text.ts` -> `lib/text.test.ts`). Import `describe`,
+`it`, and `expect` from `vitest` explicitly; globals are not enabled, which is
+why the project needs no `vitest.config.ts`.
+
+An empty suite fails rather than passes: `vitest run` exits 1 with "No test files
+found", so "no tests ran" can never be mistaken for green.
 
 ## Browser Verification
 

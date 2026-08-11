@@ -109,9 +109,24 @@ manager **npm**.
 - Production server: `npm run start`
 - Lint: `npm run lint`
 - Typecheck: `npx tsc --noEmit`
+- Test: `npm test` (Vitest, single run)
+- Test (watch): `npm run test:watch`
 
-**No test command exists yet**, so there is no required test gate. Run `/tests`
-to add a stack-native unit test runner (Vitest) and record the real command here.
+**The test gate is on.** A build step that adds logic (parsers, formatters,
+validators, server actions) must ship a passing test in the same diff, and
+`npm test` must be green before a step is approved and before `/complete` merges.
+UI and integration-only steps are exempt and ride on screenshot plus build
+evidence. See the Testing section of `blueprint/context/coding-standards.md`.
 
 **No Verify command exists yet** and there are no automatic GitHub checks. Run
 `/ci` when you want one.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
