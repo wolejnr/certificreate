@@ -1,0 +1,30 @@
+/* The Traversy dot mark: three across, two down. Feature 6b replaces this whole
+   component with an uploaded logo, so nothing outside it depends on the shape. */
+
+.mark {
+  width: 5.9em;
+  height: 5.9em;
+  border-radius: 50%;
+  border: 0.19em solid var(--cert-mark);
+  display: grid;
+  place-items: center;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(3, 0.42em);
+  grid-auto-rows: 0.42em;
+  gap: 0.34em;
+  justify-items: center;
+}
+
+.dot {
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: var(--cert-border);
+}
+
+.stem {
+  grid-column: 2;
+}

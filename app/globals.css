@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-app-bg: #0a0d10;
+  --color-app-surface: #12171d;
+  --color-app-surface-2: #182029;
+  --color-app-border: #222c36;
+  --color-app-border-strong: #33414f;
+
+  --color-app-text: #e9eef4;
+  --color-app-muted: #8b9aa9;
+  --color-app-faint: #5a6875;
+
+  --color-app-accent: #4da3d4;
+  --color-app-accent-hover: #6bb6e0;
+  --color-app-accent-ink: #06121a;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* The certificate is paper. It renders white with dark ink in every OS theme,
+   so these stay out of @theme where a dark variant or utility could flip them,
+   and out of any prefers-color-scheme block. A themed certificate exports wrong. */
+:root {
+  --cert-paper: #ffffff;
+  --cert-ink: #14181c;
+  --cert-ink-soft: #1c2b3a;
+  --cert-muted: #6d7f8d;
+  --cert-rule: #9aa8b4;
+
+  --cert-border: #2c4a5c;
+  --cert-border-inner: #7f98a9;
+  --cert-mark: #3d7fa6;
+
+  --cert-font-display: var(--font-lora), "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", Georgia, serif;
+  --cert-font-body: var(--font-geist-sans), system-ui, sans-serif;
+
+  /* A4 landscape, 297x210. Feature 4 prints to this page size. */
+  --cert-aspect: 1.4143;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-app-bg);
+  color: var(--color-app-text);
+  font-family: var(--font-sans);
 }
